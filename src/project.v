@@ -3,7 +3,7 @@ module tt_um_4_bit_multiplier (
 	output wire [7:0] uo_out,
 	input  wire [7:0] uio_in,
 	output wire [7:0] uio_out,
-	output wire [7:0] uio_oe,   // Agrégalo aquí si lo vas a usar (estándar en Tiny Tapeout)
+	output wire [7:0] uio_oe,  
 	input  wire       ena,
 	input  wire       clk,
 	input  wire       rst_n
@@ -16,14 +16,14 @@ module tt_um_4_bit_multiplier (
 	reg  [7:0] Q;
 	reg  [2:0] count;
 
-	// Corregido: {4{Q[0]}} en lugar de {A{Q[0]}}
+	// Producto Parcial y Sumador Completo
 	wire [3:0] PP = A & {4{Q[0]}};
 
 	wire       Cout;
 	wire [3:0] S;
 	assign {Cout, S} = Q[7:4] + PP;
 
-	// Corregido: Separación entre carga (load == 1) y desplazamiento (count < 4)
+	// Registro de desplazamiento
 	always @(posedge clk or negedge rst_n) begin
 		if (!rst_n) begin
 			Q     <= 8'b0000_0000;
@@ -39,11 +39,9 @@ module tt_um_4_bit_multiplier (
 
 	assign uo_out  = Q;
 
-	// Corregido: uio_out con 't' al final
 	assign uio_out = 8'b0000_0000;
 	assign uio_oe  = 8'b0000_0000;
 	
-	// Corregido: espacio entre 'wire' y '_unused'
 	wire _unused = &{ena, uio_in[7:1], 1'b0};
 
 endmodule
