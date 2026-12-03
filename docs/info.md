@@ -14,4 +14,4 @@ It's a 4-bit multiplier. You can enter the multiplicand and multiplier inputs in
 The input pins from 0 to 3 correspond to the multiplicand, and the input pins from 4 to 7 are set for the multiplier. You have to set the operation with the desired values between 0 and 15 in binary. Afterwards, you need to activate the LOAD input, which saves the data, and then set LOAD to low so the product is displayed in binary code across the 8 available outputs. It takes 4 clock pulses to show the data.
 
 ## External hardware
-VCC, leds and its respective pull out resistors
+VCC, leds and its respective pull out resistors, dip-switch
