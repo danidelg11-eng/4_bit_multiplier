@@ -44,4 +44,4 @@ module tt_um_4_bit_multiplier (
 	
 	wire _unused = &{ena, uio_in[7:1], 1'b0};
 
-endmodule
+endmodule 
